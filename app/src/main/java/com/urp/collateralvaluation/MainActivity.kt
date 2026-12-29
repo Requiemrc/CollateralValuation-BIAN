@@ -58,7 +58,7 @@ fun ValuationScreen(api: ValuationApi, modifier: Modifier = Modifier) {
             fontWeight = FontWeight.Bold
         )
         Text(
-            "BIAN v12 · Valuation · Retrieve",
+            "BIAN· Valuation · Retrieve",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
