@@ -40,7 +40,9 @@ GET /CollateralAssetAdministration/{collateralassetadministrationid}/Valuation/{
 | Respuesta | Cuándo ocurre |
 |---|---|
 | `200` | La valuación existe |
+| `400` | Falta un ID en la ruta |
 | `404` | La valuación no existe |
+| `500` | Error interno, sin mostrar el detalle técnico |
 
 ## Decisiones de diseño
 
@@ -48,14 +50,20 @@ GET /CollateralAssetAdministration/{collateralassetadministrationid}/Valuation/{
 - **Mínimo privilegio:** la función Lambda solo tiene los permisos que necesita.
 - **Errores claros:** la app informa al usuario cuando no encuentra una valuación.
 
-## Pruebas realizadas
+## Pruebas
 
-Se probaron registros existentes e inexistentes en SwaggerHub, la consola de AWS, Swagger Explore y el emulador de Android. Se confirmaron las respuestas `200` y `404`.
+La función Lambda tiene pruebas unitarias para las respuestas `200`, `400`, `404` y `500`. Se ejecutan en cada push con GitHub Actions y no necesitan una cuenta de AWS:
+
+```bash
+python -m unittest discover -s lambda -v
+```
+
+También se hicieron pruebas manuales. Se probaron registros existentes e inexistentes en SwaggerHub, la consola de AWS, Swagger Explore y el emulador de Android. Se confirmaron las respuestas `200` y `404`.
 
 ## Cómo ejecutar la app
 
 1. Clona el repositorio y ábrelo en Android Studio.
-2. Configura la URL base de tu propia API.
+2. Reemplaza `BASE_URL` en `app/src/main/java/com/urp/collateralvaluation/MainActivity.kt` por la URL de tu propia API.
 3. Ejecuta la app en un emulador o dispositivo Android.
 
 ## Autor
