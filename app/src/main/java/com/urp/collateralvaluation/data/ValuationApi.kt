@@ -48,6 +48,6 @@ class ValuationApi(private val baseUrl: String) {
             else -> ValuationResult.Error("Error del servidor (${response.status.value})")
         }
     } catch (e: Exception) {
-        ValuationResult.Error("No se pudo conectar con la API: ${e.message}")
+        ValuationResult.Error("No se pudo conectar. Intentalo de nuevo: ${e.message}")
     }
 }

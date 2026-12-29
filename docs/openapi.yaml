@@ -1,0 +1,73 @@
+  openapi: 3.0.3
+  info:
+    title: API BIAN - Collateral Asset Administration
+    description: Consulta del Behavior Qualifier Valuation del Service Domain CollateralAssetAdministration (BIAN).
+    version: 1.0.0
+  servers:
+    - description: Amazon API Gateway (reemplazar por la URL propia)
+      url: https://{apiId}.execute-api.{region}.amazonaws.com/v1
+      variables:
+        apiId:
+          default: tu-api-id
+        region:
+          default: us-east-1
+  paths:
+    /CollateralAssetAdministration/{collateralassetadministrationid}/Valuation/{valuationid}/Retrieve:
+      get:
+        summary: Recuperar una valuación de un activo en garantía
+        operationId: retrieveCollateralAssetValuation
+        parameters:
+          - name: collateralassetadministrationid
+            in: path
+            required: true
+            description: ID del activo en garantía (Control Record)
+            schema: { type: string, example: CAA-0001 }
+          - name: valuationid
+            in: path
+            required: true
+            description: ID de la valuación (Behavior Qualifier)
+            schema: { type: string, example: VAL-0001 }
+        responses:
+          '200':
+            description: Valuación encontrada
+            content:
+              application/json:
+                schema: { $ref: '#/components/schemas/Valuation' }
+          '400':
+            description: Faltan parámetros en la ruta
+            content:
+              application/json:
+                schema: { $ref: '#/components/schemas/Error' }
+                example: { message: Faltan parámetros en la ruta }
+          '404':
+            description: Valuación no encontrada
+            content:
+              application/json:
+                schema: { $ref: '#/components/schemas/Error' }
+                example: { message: Valuation no encontrada }
+          '500':
+            description: Error interno del servidor
+            content:
+              application/json:
+                schema: { $ref: '#/components/schemas/Error' }
+                example: { message: Error interno del servidor }
+  components:
+    schemas:
+      Valuation:
+        type: object
+        required: [collateralassetadministrationid, valuationid]
+        properties:
+          collateralassetadministrationid: { type: string, example: CAA-0001 }
+          valuationid: { type: string, example: VAL-0001 }
+          collateralAssetType: { type: string, example: Inmueble }
+          valuationType: { type: string, example: Tasación comercial }
+          valuationDate: { type: string, format: date, example: '2026-11-15' }
+          valuationAmount: { type: number, example: 350000.00 }
+          currency: { type: string, example: PEN }
+          appraiser: { type: string, example: Tasaciones Lima SAC }
+          status: { type: string, example: VIGENTE }
+      Error:
+        type: object
+        required: [message]
+        properties:
+          message: { type: string }
