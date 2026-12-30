@@ -45,9 +45,9 @@ class ValuationApi(private val baseUrl: String) {
         when (response.status) {
             HttpStatusCode.OK -> ValuationResult.Success(response.body())
             HttpStatusCode.NotFound -> ValuationResult.NotFound
-            else -> ValuationResult.Error("Error del servidor (${response.status.value})")
+            else -> ValuationResult.Error("No se pudo conectar. Inténtalo de nuevo.")
         }
     } catch (e: Exception) {
-        ValuationResult.Error("No se pudo conectar. Intentalo de nuevo: ${e.message}")
+        ValuationResult.Error("No se pudo conectar. Inténtalo de nuevo.")
     }
 }
